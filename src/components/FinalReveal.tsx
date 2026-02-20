@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
+import './FinalReveal.css';
 
 interface FinalRevealProps {
     isVisible: boolean;
@@ -27,6 +28,76 @@ const generateHearts = (): ConfettiHeart[] => {
         });
     }
     return hearts;
+};
+
+const ToBeContinuedButton = () => {
+    const [phase, setPhase] = useState<'button' | 'first' | 'second'>('button');
+
+    const handleClick = () => {
+        setPhase('first');
+        setTimeout(() => {
+            setPhase('second');
+        }, 4000);
+    };
+
+    return (
+        <motion.div
+            className="to-be-continued-container"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, delay: 5 }}
+        >
+            <AnimatePresence mode="wait">
+                {phase === 'button' && (
+                    <motion.button
+                        key="button"
+                        className="to-be-continued-button"
+                        onClick={handleClick}
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        exit={{ opacity: 0, scale: 0.8, y: -20 }}
+                        transition={{ duration: 0.5 }}
+                    >
+                        To be continued... 💕
+                    </motion.button>
+                )}
+                {phase === 'first' && (
+                    <motion.p
+                        key="first-reveal"
+                        className="revealed-message"
+                        initial={{ opacity: 0, scale: 0.5, y: 30 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.9, y: -20, filter: "blur(8px)" }}
+                        transition={{ 
+                            duration: 0.8, 
+                            type: "spring",
+                            stiffness: 100,
+                            damping: 10,
+                            exit: { duration: 0.6, ease: "easeInOut" }
+                        }}
+                    >
+                        I want to call you mine not quietly in my head but for real.
+                    </motion.p>
+                )}
+                {phase === 'second' && (
+                    <motion.p
+                        key="second-reveal"
+                        className="revealed-message"
+                        initial={{ opacity: 0, scale: 0.5, y: 30 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        transition={{ 
+                            duration: 0.8, 
+                            type: "spring",
+                            stiffness: 100,
+                            damping: 10
+                        }}
+                    >
+                        I want this to be official not because of a label but because you matter to me.
+                    </motion.p>
+                )}
+            </AnimatePresence>
+        </motion.div>
+    );
 };
 
 const FinalReveal = ({ isVisible }: FinalRevealProps) => {
@@ -102,16 +173,9 @@ const FinalReveal = ({ isVisible }: FinalRevealProps) => {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 1, delay: 3.5 }}
                         >
-                            Thanks for sharing these moments with me. Happy (late) Valentines!
+                            Thanks for sharing these moments with me.
                         </motion.p>
-                        <motion.p
-                            className="final-message-love"
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 1.2, delay: 5 }}
-                        >
-                            To be continued... 💕
-                        </motion.p>
+                        <ToBeContinuedButton />
                     </motion.div>
                 </motion.div>
             )}

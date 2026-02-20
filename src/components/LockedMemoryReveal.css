@@ -1,0 +1,94 @@
+/* ============================================
+   Locked Memory Reveal - Cinematic Sequence
+   ============================================ */
+
+.locked-reveal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+}
+
+.locked-reveal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+    max-width: 600px;
+}
+
+/* Individual reveal lines */
+.reveal-line {
+    font-family: 'Pixelify Sans', sans-serif;
+    font-size: 1.8rem;
+    color: var(--text-light);
+    margin: 0;
+    line-height: 1.6;
+    text-shadow: 0 0 30px rgba(167, 139, 250, 0.4);
+}
+
+/* Final reveal section */
+.final-reveal-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.reveal-line.final-line {
+    font-size: 2.2rem;
+    color: var(--pink-medium);
+    margin-bottom: 30px;
+    text-shadow: 0 0 40px rgba(198, 179, 255, 0.5);
+}
+
+.reveal-line.final-sub {
+    font-size: 1.4rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Continue button (heart) */
+.decision-continue-btn {
+    font-size: 2.5rem;
+    background: transparent;
+    border: none;
+    color: var(--pink-deep);
+    cursor: pointer;
+    margin-top: 50px;
+    padding: 15px 25px;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 20px rgba(167, 139, 250, 0.6);
+}
+
+.decision-continue-btn:hover {
+    text-shadow: 0 0 35px rgba(167, 139, 250, 0.9);
+    color: var(--pink-soft);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .reveal-line {
+        font-size: 1.4rem;
+    }
+
+    .reveal-line.final-line {
+        font-size: 1.7rem;
+    }
+
+    .reveal-line.final-sub {
+        font-size: 1.1rem;
+    }
+
+    .decision-continue-btn {
+        font-size: 2rem;
+    }
+}
